@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <!-- Link to Google Fonts for a modern typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Link to our external stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cardiovascular Disease Predictor</h1>
+            <p>Enter patient data below to predict the likelihood of heart disease using an advanced machine learning model.</p>
+        </header>
+
+        <form action="{{ url_for('predict') }}" method="post">
+            <!-- Feature inputs based on the dataset -->
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" value="{{ form_values['age'] }}" placeholder="e.g., 55" required>
+            </div>
+            <div class="form-group">
+                <label for="sex">Sex</label>
+                <select id="sex" name="sex" required>
+                    <option value="1" {% if form_values['sex'] == '1' %}selected{% endif %}>Male</option>
+                    <option value="0" {% if form_values['sex'] == '0' %}selected{% endif %}>Female</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cp">Chest Pain Type</label>
+                <select id="cp" name="cp" required>
+                    <option value="1" {% if form_values['cp'] == '1' %}selected{% endif %}>Typical Angina</option>
+                    <option value="2" {% if form_values['cp'] == '2' %}selected{% endif %}>Atypical Angina</option>
+                    <option value="3" {% if form_values['cp'] == '3' %}selected{% endif %}>Non-anginal Pain</option>
+                    <option value="4" {% if form_values['cp'] == '4' %}selected{% endif %}>Asymptomatic</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                <input type="number" id="trestbps" name="trestbps" value="{{ form_values['trestbps'] }}" placeholder="e.g., 130" required>
+            </div>
+            <div class="form-group">
+                <label for="chol">Serum Cholesterol (mg/dl)</label>
+                <input type="number" id="chol" name="chol" value="{{ form_values['chol'] }}" placeholder="e.g., 240" required>
+            </div>
+            <div class="form-group">
+                <label for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                <select id="fbs" name="fbs" required>
+                    <option value="1" {% if form_values['fbs'] == '1' %}selected{% endif %}>True</option>
+                    <option value="0" {% if form_values['fbs'] == '0' %}selected{% endif %}>False</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="restecg">Resting ECG Results</label>
+                <select id="restecg" name="restecg" required>
+                    <option value="0" {% if form_values['restecg'] == '0' %}selected{% endif %}>Normal</option>
+                    <option value="1" {% if form_values['restecg'] == '1' %}selected{% endif %}>ST-T wave abnormality</option>
+                    <option value="2" {% if form_values['restecg'] == '2' %}selected{% endif %}>Hypertrophy</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="thalach">Max Heart Rate Achieved</label>
+                <input type="number" id="thalach" name="thalach" value="{{ form_values['thalach'] }}" placeholder="e.g., 150" required>
+            </div>
+            <div class="form-group">
+                <label for="exang">Exercise Induced Angina</label>
+                <select id="exang" name="exang" required>
+                    <option value="1" {% if form_values['exang'] == '1' %}selected{% endif %}>Yes</option>
+                    <option value="0" {% if form_values['exang'] == '0' %}selected{% endif %}>No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="oldpeak">ST Depression (Oldpeak)</label>
+                <input type="number" step="0.1" id="oldpeak" name="oldpeak" value="{{ form_values['oldpeak'] }}" placeholder="e.g., 1.5" required>
+            </div>
+            <div class="form-group">
+                <label for="slope">Slope of Peak Exercise ST</label>
+                <select id="slope" name="slope" required>
+                    <option value="1" {% if form_values['slope'] == '1' %}selected{% endif %}>Upsloping</option>
+                    <option value="2" {% if form_values['slope'] == '2' %}selected{% endif %}>Flat</option>
+                    <option value="3" {% if form_values['slope'] == '3' %}selected{% endif %}>Downsloping</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ca">Major Vessels Colored (0-3)</label>
+                <input type="number" id="ca" name="ca" min="0" max="3" value="{{ form_values['ca'] }}" placeholder="e.g., 1" required>
+            </div>
+            <div class="form-group full-width">
+                <label for="thal">Thal Stress Test Result</label>
+                 <select id="thal" name="thal" required>
+                    <option value="3" {% if form_values['thal'] == '3' %}selected{% endif %}>Normal</option>
+                    <option value="6" {% if form_values['thal'] == '6' %}selected{% endif %}>Fixed defect</option>
+                    <option value="7" {% if form_values['thal'] == '7' %}selected{% endif %}>Reversible defect</option>
+                </select>
+            </div>
+            <div class="form-group full-width button-container">
+                <button type="submit">Analyze & Predict</button>
+            </div>
+        </form>
+
+        <!-- Result Display Area -->
+        {% if prediction_text or error_text %}
+            <div class="result-box {% if 'not' in prediction_text %}negative{% elif error_text %}error{% else %}positive{% endif %}">
+                {% if prediction_text %}
+                    <p class="prediction">{{ prediction_text }}</p>
+                    <p class="probability">{{ probability_text }}</p>
+                {% elif error_text %}
+                     <p class="prediction">{{ error_text }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

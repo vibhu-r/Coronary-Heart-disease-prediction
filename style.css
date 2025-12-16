@@ -1,0 +1,160 @@
+/* --- General Body and Font Styles --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa; /* A light grey background */
+    color: #343a40; /* Darker text for better readability */
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Main Container --- */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+/* --- Header Section --- */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 20px;
+}
+
+header h1 {
+    color: #212529;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #6c757d;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* --- Form Grid and Elements --- */
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two-column layout */
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: 1 / -1; /* Make an element span both columns */
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #495057;
+}
+
+input, select {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4C6EF5; /* A nice blue for focus */
+    box-shadow: 0 0 0 3px rgba(76, 110, 245, 0.2);
+}
+
+/* --- Button Styles --- */
+.button-container {
+    text-align: center;
+    margin-top: 10px;
+}
+
+button {
+    background: linear-gradient(90deg, #4C6EF5, #364FC7); /* A modern gradient */
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 110, 245, 0.3);
+}
+
+/* --- Result Box Styles --- */
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.prediction {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+}
+
+.probability {
+    font-size: 1.1rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Style for positive prediction (disease likely) */
+.positive {
+    background-color: #fff5f5;
+    color: #c92a2a;
+    border-color: #ffc9c9;
+}
+
+/* Style for negative prediction (disease unlikely) */
+.negative {
+    background-color: #f3f9f3;
+    color: #2f9e44;
+    border-color: #b2f2bb;
+}
+
+/* Style for errors */
+.error {
+    background-color: #fff9db;
+    color: #e67700;
+    border-color: #ffd43b;
+}
+
+/* --- Responsive Design for Smaller Screens --- */
+@media (max-width: 768px) {
+    form {
+        grid-template-columns: 1fr; /* Single column on smaller screens */
+    }
+    .container {
+        padding: 20px;
+    }
+}

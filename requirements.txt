@@ -1,0 +1,7 @@
+pandas
+joblib
+optuna
+scikit-learn
+matplotlib
+seaborn
+flask
